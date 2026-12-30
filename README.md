@@ -33,7 +33,77 @@ GitHub-இல் கோடு (Git commands) எதுவும் தெரி�
    ```text
    <ஆசிரியர்-பெயர்>-<தலைப்பு>/info.json
 
+உங்கள் விவரங்களை (info.json) நிரப்பவும்
+கீழே உள்ள மாதிரியை அப்படியே நகலெடுத்து (Copy-Paste), உங்கள் விவரங்களை மாற்றி Commit changes பொத்தானை அழுத்தவும்:
+{
 
+Copy path
+title
+:
+"மரபுரிமம் (Inheritance) சிம்முலேட்டர்"
+
+Copy path
+topic
+:
+"OOPs"
+
+Copy path
+subtopic
+:
+"Inheritance"
+
+Copy path
+class
+:
+"12"
+
+Copy path
+teacher_name
+:
+"ஆசிரியர் பெயர்"
+
+Copy path
+designation
+:
+"PG Assistant / CS Teacher"
+
+Copy path
+school
+:
+"பள்ளியின் பெயர்"
+
+Copy path
+district
+:
+"மாவட்டம்"
+
+Copy path
+language
+:
+"Tamil"
+
+Copy path
+offline_ready
+:
+true
+
+Copy path
+summary
+:
+"அடிப்படை வர்க்கம் (Base Class) மற்றும் வழித்தோன்றல் வர்க்கம் (Derived Class) எவ்வாறு பண்புகளைப் பகிர்கின்றன என்பதைக் காட்டும் ஊடாடும் சிம்முலேட்டர்."
+
+உங்கள் சிம்முலேட்டர் கோப்புகளைப் பதிவேற்றவும்
+இப்போது நீங்கள் உருவாக்கிய கோப்புறையின் உள்ளே (எ.கா., submissions/oops/anand-inheritance/) சென்று, Add file → Upload files என்பதைக் கிளிக் செய்யவும்.
+
+உங்கள் கணினியில் உள்ள index.html சிம்முலேட்டர் கோப்பை (மற்றும் தேவைப்பட்டால் style.css, script.js, படங்கள்) இங்கே இழுத்துப் போடவும் (Drag & Drop).
+
+கீழே உள்ள Commit changes பொத்தானை அழுத்திச் சேமிக்கவும்.
+மதிப்பீட்டிற்குச் சமர்ப்பிக்கவும் (Pull Request)
+உங்கள் Repository பக்கத்தின் மேல் பகுதியில் தோன்றும் Contribute → Open pull request என்பதைக் கிளிக் செய்யவும்.
+
+தலைப்புப் பகுதியில்: OOPs - <தலைப்பு> - <உங்கள் பெயர்> என எழுதி Create pull request பொத்தானை அழுத்தவும்.
+
+ஒருங்கிணைப்பாளர் சரிபார்த்து Merge செய்தவுடன், உங்கள் சிம்முலேட்டர் நேரடியாக GitHub Pages-இல் இயங்கும்!
 மதிப்பீட்டு முறை:
 கல்வித் தெளிவு (30): கருத்து மாணவர்களுக்கு எளிதாகப் புரிகிறதா?
 
