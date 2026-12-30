@@ -1,0 +1,15 @@
+{
+  "title": "மரபுரிமம் (Inheritance) சிம்முலேட்டர்",
+  "subject": "Computer Science",
+  "topic": "OOPs",
+  "subtopic": "Inheritance",
+  "class": "12",
+  "teacher_name": "ஆசிரியர் பெயர்",
+  "designation": "PG Assistant / Computer Science Teacher",
+  "school": "பள்ளியின் பெயர்",
+  "district": "மாவட்டம்",
+  "language": "Tamil",
+  "offline_ready": true,
+  "credits": "",
+  "summary": "Base Class மற்றும் Derived Class எவ்வாறு பண்புகளைப் பகிர்கின்றன என்பதைக் காட்டும் ஊடாடும் சிம்முலேட்டர்."
+}
