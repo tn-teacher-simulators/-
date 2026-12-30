@@ -12,7 +12,7 @@
 | வரிசை | பாடத் தலைப்பு | கோப்புறை பாதை | நிலை |
 |---|---|---|---|
 | 1 | **பொருள் நோக்கு நிரலாக்கம் (OOPs)** | `submissions/oops/` | 🟢 பதிவேற்றம் திறந்துள்ளது |
-| 2 | *(அடுத்தடுத்த தலைப்புகள் விரைவில் சேர்க்கப்படும்)* | `submissions/` | ⏳ விரைவில் |
+| 2 | **தரவுதள கருத்துக்கள்** | `submissions/database` | ⏳ விரைவில் |
 
 *(உதாரண OOPs சிம்முலேட்டர் தலைப்புகள்: Class & Object, Inheritance, Polymorphism, Encapsulation, Constructor/Destructor, Abstraction)*
 
