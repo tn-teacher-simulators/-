@@ -1,116 +1,108 @@
-# ஆசிரியர் சிம்முலேட்டர் தளம் — கணினி அறிவியல் (CS Simulators)
+# ஆசிரியர் சிம்முலேட்டர் தளம் — பொருள் நோக்கு நிரலாக்கம் (OOPs Simulators)
 
-தமிழ்நாடு பள்ளிக் கல்வி ஆசிரியர்கள் உருவாக்கும் ஊடாடும் (Interactive) சிம்முலேட்டர்களைப் பாடத்தலைப்பு வாரியாகப் பதிவேற்றவும், நேரடியாக உலாவியில் இயக்கி மதிப்பிடவும் உருவாக்கப்பட்ட திறந்த மூலத் தளம்.
+தமிழ்நாடு பள்ளிக் கல்வி ஆசிரியர்கள் உருவாக்கும் ஊடாடும் (Interactive) OOPs சிம்முலேட்டர்களைப் பதிவேற்றவும், நேரடியாக உலாவியில் இயக்கி மதிப்பிடவும் உருவாக்கப்பட்ட திறந்த மூலத் தளம்.
 
+- **நேரலைத் தொகுப்பு (GitHub Pages):** https://tn-teacher-simulators.github.io/oops/
 - **ஒருங்கிணைப்பு:** P.MuthuKumar, GGHSS, Pochampalli, Krishnagiri
-- **தற்போதைய பாடப் பகுதி (தொகுதி 1):** பொருள் நோக்கு நிரலாக்கம் (Object-Oriented Programming — OOPs)
+- **இந்த Repository-இன் தலைப்பு:** பொருள் நோக்கு நிரலாக்கம் (Object-Oriented Programming — OOPs)
+- **ஏனைய தலைப்புகள்:** [Database](https://github.com/tn-teacher-simulators/database) · [SQL Lesson 12](https://github.com/tn-teacher-simulators/sql-lesson-12)
+- **பங்களிப்பு விதிகள்:** [CONTRIBUTING.md](CONTRIBUTING.md) · **மதிப்பீடு & பரிசு:** [EVALUATION.md](EVALUATION.md) · **உரிமம்:** [LICENSE](LICENSE)
 
 ---
 
-## 📢 தற்போது அறிவிக்கப்பட்ட தலைப்பு
+## பரிந்துரைக்கப்படும் துணைத் தலைப்புகள் (Subtopics)
 
-| வரிசை | பாடத் தலைப்பு | கோப்புறை பாதை | நிலை |
-|---|---|---|---|
-| 1 | **பொருள் நோக்கு நிரலாக்கம் (OOPs)** | `submissions/oops/` | 🟢 பதிவேற்றம் திறந்துள்ளது |
-| 2 | **தரவுதள கருத்துக்கள்** | `submissions/database` | ⏳ விரைவில் |
-
-*(உதாரண OOPs சிம்முலேட்டர் தலைப்புகள்: Class & Object, Inheritance, Polymorphism, Encapsulation, Constructor/Destructor, Abstraction)*
+- **Classes and Objects** — Class வார்ப்புரு, Object instance, `new`, attributes, methods
+- **Constructor / Destructor**
+- **Encapsulation** — data hiding, access specifiers
+- **Inheritance** — Base Class, Derived Class, types of inheritance
+- **Polymorphism** — overloading, overriding
+- **Abstraction** — abstract class, interface
 
 ---
 
-## 🛠️ ஆசிரியர்கள் தனி கோப்புறையாகப் பதிவேற்றுவது எப்படி? (5 எளிய படிகள்)
+## சமர்ப்பிக்கும் வழிமுறை (5 எளிய படிகள்)
 
-GitHub-இல் கோடு (Git commands) எதுவும் தெரியாமலேயே உலாவியின் (Browser) வழியாக நேரடியாகப் பதிவேற்றலாம்:
+1. இந்த Repository-ஐ உங்கள் GitHub கணக்கில் **Fork** செய்யவும்.
+2. `submissions/oops/` கோப்புறைக்குள் உங்கள் தயாரிப்புக்காகத் தனி folder உருவாக்கவும்:
+   - வடிவம்: `<ஆசிரியர்-பெயர்>-<தலைப்பு>/` — ஆங்கில lowercase, hyphen மட்டும் (எ.கா., `kala-inheritance`)
+3. உங்கள் folder-க்குள் இரண்டு கோப்புகளைச் சேர்க்கவும்:
+   - `info.json` — root-ல் உள்ள [`info.sample.json`](info.sample.json) மாதிரியின்படி உங்கள் விவரங்கள்.
+   - `index.html` — ஒற்றை HTML/CSS/JS சிம்முலேட்டர் (offline-ல் இயங்கும்படி; வெளிப்புற CDN/API கூடாது).
+   - தேவைப்பட்டால் சிறிய `assets/` கோப்புகள்.
+4. **Commit** செய்து → **Contribute** → **Open pull request**; PR template-ஐ நிரப்பவும்.
+5. GitHub Actions தானாகச் சரிபார்க்கும் (Validate submission). பிழை இருந்தால் PR-ல் தெரியும்; சரியானதும் ஒருங்கிணைப்பாளர் merge செய்வார்.
 
-### படி 1: திட்டத்தை உங்கள் கணக்கில் நகலெடுக்கவும் (Fork)
-1. உங்கள் GitHub கணக்கில் உள்நுழையவும் (Login).
-2. இந்த Repository பக்கத்தின் மேல் வலது மூலையில் உள்ள **Fork** பொத்தானைக் கிளிக் செய்து **Create fork** கொடுக்கவும்.
+> மாதிரியாக `submissions/oops/muthukumar-class-object/` சிம்முலேட்டரைப் பார்க்கவும்.
 
-### படி 2: உங்களுக்கான தனி கோப்புறையை (Folder) உருவாக்கவும்
-1. உங்கள் கணக்கில் திறக்கப்பட்ட பக்கத்தில் `submissions` கோப்புறையைக் கிளிக் செய்யவும் → அதன் உள்ளே `oops` கோப்புறையைத் திறக்கவும்.
-2. மேல் பகுதியில் உள்ள **Add file** → **Create new file** என்பதைக் கிளிக் செய்யவும்.
-3. கோப்புப் பெயர் (Name your file) இடத்தில் கீழ்க்கண்டவாறு தட்டச்சு செய்யவும் (`/` இட்டவுடன் கோப்புறை தானாக உருவாகும்):
-   ```text
-   <ஆசிரியர்-பெயர்>-<தலைப்பு>/info.json
+---
 
-உங்கள் விவரங்களை (info.json) நிரப்பவும்
-கீழே உள்ள மாதிரியை அப்படியே நகலெடுத்து (Copy-Paste), உங்கள் விவரங்களை மாற்றி Commit changes பொத்தானை அழுத்தவும்:
-{
+## சமர்ப்பிப்பு விதிகள் (சுருக்கம்)
 
-Copy path
-title
-:
-"மரபுரிமம் (Inheritance) சிம்முலேட்டர்"
+- `index.html` **5 MB-க்குள்**; folder மொத்தம் **15 MB-க்குள்**; ஒரு கோப்பு **8 MB-க்குள்**.
+- **Offline Ready:** வெளிப்புற CDN, Google Fonts, script/font/API link **கூடாது**. Internet இல்லாமல் `index.html` நேரடியாகத் திறந்து இயங்க வேண்டும்.
+- `info.json`-ல் `original_work: true`, `license_agreed: true` கட்டாயம். பிறர் code/படம்/AI உதவி என்றால் `credits`-ல் குறிப்பிடவும்.
+- மாணவர் தனிப்பட்ட தகவல் / புகைப்படம் / உங்கள் தொடர்பு எண் அல்லது மின்னஞ்சல் வேண்டாம்.
+- Folder பெயர்: ஆங்கில lowercase எழுத்துகள், எண்கள், hyphen மட்டும் (`a-z0-9-`).
+- முழு விதிகள்: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-Copy path
-topic
-:
-"OOPs"
+---
 
-Copy path
-subtopic
-:
-"Inheritance"
+## மதிப்பீட்டு அளவுகோல்கள் (மொத்தம்: 100 மதிப்பெண்கள்)
 
-Copy path
-class
-:
-"12"
+| அளவுகோல் | மதிப்பெண் | கவனிக்கப்படும் அம்சங்கள் |
+|---|---|---|
+| **கல்வித் தெளிவு** | 30 | OOPs கருத்து மாணவர்களுக்கு எளிதாகப் புரிகிறதா? |
+| **இயங்குதன்மை** | 25 | ஸ்லைடர்கள், பொத்தான்கள், அனிமேஷன் பிழையின்றி இயங்குகிறதா? |
+| **வடிவமைப்பு & மொழி** | 20 | மொபைல்/கணினியில் தெளிவாகவும் தமிழிலோ/ஆங்கிலத்திலோ எளிமையாகவும் உள்ளதா? |
+| **புதுமை** | 15 | வேறுபட்ட அல்லது சுவாரசியமான கற்பித்தல் அணுகுமுறை உள்ளதா? |
+| **இணையச் சார்பின்மை** | 10 | வெளிப்புற CDN இல்லாமல் offline-லும் இயங்குகிறதா? |
 
-Copy path
-teacher_name
-:
-"ஆசிரியர் பெயர்"
+- **நடுவர்கள்:** 2 நடுவர்கள் + ஒருங்கிணைப்பாளர் (blind review; சராசரி மதிப்பெண்).
+- **தரவரிசை:** gallery-யின் **🏆 மதிப்பீடு & தரவரிசை** tab-ல் தானாகத் தோன்றும்.
+- **வெற்றியாளர்கள்:** ஒவ்வொரு தலைப்பிலும் 1வது, 2வது, 3வது இடங்கள்; அனைவருக்கும் பங்கேற்புச் சான்றிதழ்.
+- **Deadline & பரிசு விவரம்:** Repository Announcement / இந்த README-ல் அறிவிக்கப்படும். Deadline-க்கு முன் merge ஆன PR மட்டுமே தகுதி.
+- முழு விதிகள், மதிப்பெண் பதிவு முறை: [EVALUATION.md](EVALUATION.md)
 
-Copy path
-designation
-:
-"PG Assistant / CS Teacher"
+---
 
-Copy path
-school
-:
-"பள்ளியின் பெயர்"
+## Merge ஆன பிறகு தானாக web page ஆகும் முறை
 
-Copy path
-district
-:
-"மாவட்டம்"
+1. உங்கள் PR merge ஆனதும் `Deploy gallery to Pages` GitHub Action இயங்கும்.
+2. `scripts/build-manifest.mjs` → `submissions/*/*/info.json`-இலிருந்து `submissions-manifest.json`-ஐ தானாக உருவாக்கும்.
+3. Gallery புதுப்பிக்கப்பட்டு, உங்கள் சிம்முலேட்டர் card ஆக ~1–2 நிமிடத்தில் தோன்றும்.
+4. நேரடி URL: `https://tn-teacher-simulators.github.io/oops/submissions/oops/<folder>/`
 
-Copy path
-language
-:
-"Tamil"
+---
 
-Copy path
-offline_ready
-:
-true
+## கோப்புறை அமைப்பு
 
-Copy path
-summary
-:
-"அடிப்படை வர்க்கம் (Base Class) மற்றும் வழித்தோன்றல் வர்க்கம் (Derived Class) எவ்வாறு பண்புகளைப் பகிர்கின்றன என்பதைக் காட்டும் ஊடாடும் சிம்முலேட்டர்."
-
-உங்கள் சிம்முலேட்டர் கோப்புகளைப் பதிவேற்றவும்
-இப்போது நீங்கள் உருவாக்கிய கோப்புறையின் உள்ளே (எ.கா., submissions/oops/anand-inheritance/) சென்று, Add file → Upload files என்பதைக் கிளிக் செய்யவும்.
-
-உங்கள் கணினியில் உள்ள index.html சிம்முலேட்டர் கோப்பை (மற்றும் தேவைப்பட்டால் style.css, script.js, படங்கள்) இங்கே இழுத்துப் போடவும் (Drag & Drop).
-
-கீழே உள்ள Commit changes பொத்தானை அழுத்திச் சேமிக்கவும்.
-மதிப்பீட்டிற்குச் சமர்ப்பிக்கவும் (Pull Request)
-உங்கள் Repository பக்கத்தின் மேல் பகுதியில் தோன்றும் Contribute → Open pull request என்பதைக் கிளிக் செய்யவும்.
-
-தலைப்புப் பகுதியில்: OOPs - <தலைப்பு> - <உங்கள் பெயர்> என எழுதி Create pull request பொத்தானை அழுத்தவும்.
-
-ஒருங்கிணைப்பாளர் சரிபார்த்து Merge செய்தவுடன், உங்கள் சிம்முலேட்டர் நேரடியாக GitHub Pages-இல் இயங்கும்!
-மதிப்பீட்டு முறை:
-கல்வித் தெளிவு (30): கருத்து மாணவர்களுக்கு எளிதாகப் புரிகிறதா?
-
-இயங்குதன்மை (25): ஸ்லைடர்கள், பொத்தான்கள், அனிமேஷன் பிழையின்றி இயங்குகிறதா?
-
-வடிவமைப்பு & மொழி (20): மொபைல்/கணினியில் தெளிவாகவும் தமிழிலோ/ஆங்கிலத்திலோ எளிமையாக உள்ளதா?
-
-புதுமை (15): வேறுபட்ட அல்லது சுவாரசியமான கற்பித்தல் அணுகுமுறை உள்ளதா?
-
-இணையச் சார்பின்மை (10): வெளி இணைப்புகள் (CDN) இல்லாமல் Offline-இலும் இயங்குகிறதா?
+```text
+oops/
+├── README.md
+├── CONTRIBUTING.md
+├── EVALUATION.md
+├── LICENSE
+├── info.sample.json
+├── info.schema.json
+├── index.html                       # Gallery
+├── submissions-manifest.json        # Action-ஆல் auto-generate
+├── leaderboard.json                 # Action-ஆல் auto-generate
+├── scripts/
+│   ├── build-manifest.mjs
+│   └── validate-submission.mjs
+├── evaluations/
+│   ├── README.md
+│   └── evaluation.sample.json
+├── .github/
+│   ├── PULL_REQUEST_TEMPLATE.md
+│   └── workflows/
+│       ├── validate-submission.yml
+│       └── deploy-pages.yml
+└── submissions/
+    └── oops/
+        ├── README.md
+        └── muthukumar-class-object/ # மாதிரி சமர்ப்பிப்பு
+            ├── index.html
+            └── info.json
+```

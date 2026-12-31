@@ -1,0 +1,19 @@
+{
+  "title": "Class & Object ஊடாடும் சிம்முலேட்டர்",
+  "subject": "Computer Science",
+  "topic": "OOPs",
+  "subtopic": "Classes and Objects",
+  "related_topics": ["Attributes and Methods", "Encapsulation", "Inheritance", "Polymorphism", "Abstraction"],
+  "class": "12",
+  "teacher_name": "P.MuthuKumar",
+  "designation": "PG Assistant / Computer Science Teacher",
+  "school": "GGHSS, Pochampalli",
+  "district": "Krishnagiri",
+  "language": "Tamil",
+  "offline_ready": true,
+  "original_work": true,
+  "license_agreed": true,
+  "github_username": "pmk2k7",
+  "credits": "P.MuthuKumar, GGHSS, Pochampalli, Krishnagiri",
+  "summary": "Class என்ற வார்ப்புருவிலிருந்து new மூலம் பல Objects எவ்வாறு உருவாகின்றன, ஒவ்வொன்றுக்கும் தனி attributes எவ்வாறு அமைகின்றன, methods எவ்வாறு பயன்படுகின்றன என்பதை ஊடாடியாகக் காட்டும் சிம்முலேட்டர்."
+}

@@ -3,6 +3,7 @@
   "subject": "Computer Science",
   "topic": "OOPs",
   "subtopic": "Inheritance",
+  "related_topics": ["Classes and Objects", "Encapsulation", "Polymorphism", "Abstraction"],
   "class": "12",
   "teacher_name": "ஆசிரியர் பெயர்",
   "designation": "PG Assistant / Computer Science Teacher",
@@ -10,6 +11,9 @@
   "district": "மாவட்டம்",
   "language": "Tamil",
   "offline_ready": true,
+  "original_work": true,
+  "license_agreed": true,
+  "github_username": "your-github-username",
   "credits": "",
   "summary": "Base Class மற்றும் Derived Class எவ்வாறு பண்புகளைப் பகிர்கின்றன என்பதைக் காட்டும் ஊடாடும் சிம்முலேட்டர்."
 }

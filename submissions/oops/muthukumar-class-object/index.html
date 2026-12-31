@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class &amp; Object — ஊடாடும் சிம்முலேட்டர்</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --surface: #ffffff; --ink: #17243a; --muted: #5b6b84;
+    --line: #dce4ef; --accent: #2457d6; --accent-soft: #edf3ff; --ok: #147d55; --warn: #b45309;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink); line-height: 1.55;
+    font-family: "Noto Sans Tamil", "Latha", system-ui, Arial, sans-serif;
+  }
+  header {
+    background: linear-gradient(120deg, #14284f, #2457d6); color: #fff;
+    padding: 26px 18px; text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: clamp(22px, 4vw, 30px); }
+  header p { margin: 0; color: #e0eaff; font-size: 0.95rem; }
+  main { max-width: 1040px; margin: 20px auto; padding: 0 14px; display: grid; gap: 16px; }
+  .panel {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px; box-shadow: 0 5px 18px rgba(32, 54, 92, 0.04);
+  }
+  .panel h2 { margin: 0 0 10px; font-size: 1.15rem; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1.1fr; gap: 16px; }
+  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } }
+  .blueprint { background: #111d32; color: #dce9ff; border-radius: 12px; padding: 14px; font-size: 0.88rem; overflow-x: auto; }
+  .blueprint pre { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; line-height: 1.6; }
+  .tag { display: inline-block; background: #dce8ff; color: #1744a5; border-radius: 20px; padding: 2px 9px; font-size: 0.78rem; margin: 2px 4px 2px 0; font-weight: 600; }
+  .muted { color: var(--muted); font-size: 0.9rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  input {
+    padding: 9px 11px; border: 1px solid #cbd6e7; border-radius: 9px; font: inherit;
+    min-width: 0; flex: 1 1 140px;
+  }
+  input:focus, button:focus { outline: 3px solid #9bb8ff; outline-offset: 2px; }
+  button {
+    border: 1px solid #cbd6e7; background: #fff; color: var(--ink); padding: 9px 13px;
+    border-radius: 10px; cursor: pointer; font: inherit; font-size: 0.9rem; font-weight: 600;
+  }
+  button:hover { filter: brightness(0.97); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.small { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
+  .msg { margin-top: 10px; font-weight: 600; font-size: 0.9rem; }
+  .msg.error { color: var(--warn); }
+  .msg.ok { color: var(--ok); }
+  .objects { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+  .object-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fbfcff; }
+  .object-card h3 { margin: 0 0 4px; font-size: 1rem; }
+  .code-line { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8rem; color: #1744a5; background: var(--accent-soft); padding: 5px 8px; border-radius: 7px; overflow-wrap: anywhere; }
+  .props { margin: 8px 0; font-size: 0.9rem; }
+  .props b { display: inline-block; min-width: 74px; color: var(--muted); font-weight: 600; }
+  .log { margin-top: 8px; min-height: 24px; font-size: 0.86rem; background: #f1f5fb; border-radius: 8px; padding: 7px 9px; white-space: pre-wrap; }
+  .empty-objects { color: var(--muted); font-size: 0.92rem; padding: 12px; border: 1px dashed var(--line); border-radius: 10px; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+  th { background: #eef3fb; }
+  footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 14px 18px 26px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Class &amp; Object — ஊடாடும் சிம்முலேட்டர்</h1>
+  <p>12ஆம் வகுப்பு கணினி அறிவியல் · பொருள் நோக்கு நிரலாக்கம் (OOPs)</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>Class என்றால் என்ன? Object என்றால் என்ன?</h2>
+    <p>
+      <b>Class (வர்க்கம்)</b> என்பது ஒரு <b>வார்ப்புரு (blueprint)</b> — அது பொருள்களின் பண்புகளையும் (attributes) செயல்களையும் (methods) வரையறுக்கிறது; ஆனால் அதற்குத் தனியாக நினைவகம் (memory) ஒதுக்கப்படுவதில்லை.
+      <b>Object (பொருள்)</b> என்பது அந்த வார்ப்புருவிலிருந்து உருவாக்கப்படும் <b>உண்மையான நகல் (instance)</b> — ஒவ்வொன்றுக்கும் தனித் தனி பண்பு மதிப்புகள் இருக்கும்.
+    </p>
+    <div class="grid2">
+      <div>
+        <span class="tag">Class — ஒரே வார்ப்புரு</span>
+        <div class="blueprint"><pre>class Student {
+  name;      // attribute
+  marks;     // attribute
+
+  constructor(name, marks) {
+    this.name  = name;
+    this.marks = marks;
+  }
+
+  study() {
+    return this.name + " படிக்கிறார்";
+  }
+
+  getResult() {
+    return this.marks &gt;= 35 ? "தேர்ச்சி" : "தோல்வி";
+  }
+}</pre></div>
+      </div>
+      <div>
+        <span class="tag">Object — new மூலம் உருவாக்குங்கள்</span>
+        <p class="muted">Class-ஐ <b>new</b> செய்து எத்தனை Object வேண்டுமானாலும் உருவாக்கலாம். ஒவ்வொரு Object-க்கும் தனித்தனி <b>name</b>, <b>marks</b> இருக்கும்; ஆனால் methods ஒரே Class-ல் வரையறுக்கப்பட்டவை.</p>
+        <div class="row">
+          <input id="nameInput" type="text" placeholder="மாணவர் பெயர் (எ.கா. அனு)" maxlength="30" />
+          <input id="marksInput" type="number" placeholder="மதிப்பெண் (0–100)" min="0" max="100" />
+        </div>
+        <div class="row">
+          <button type="button" class="primary" id="createBtn">Object உருவாக்கு — new Student(...)</button>
+          <button type="button" id="sampleBtn">உதாரணங்கள்</button>
+          <button type="button" id="resetBtn">அனைத்தையும் அழி</button>
+        </div>
+        <div id="msg" class="msg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>உருவாக்கப்பட்ட Objects <span class="muted" id="countLabel">(0)</span></h2>
+    <p class="muted">ஒவ்வொரு Object-ம் Class-இன் தனி நகல். Object-இன் method-களை அழுத்தி விளைவைப் பாருங்கள்.</p>
+    <div id="objectsWrap"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Class vs Object — ஒப்பீடு</h2>
+    <table>
+      <thead><tr><th>அம்சம்</th><th>Class</th><th>Object</th></tr></thead>
+      <tbody>
+        <tr><td>வரையறை</td><td>வார்ப்புரு / திட்டவடிவம்</td><td>வார்ப்புருவிலிருந்து உருவான உண்மையான instance</td></tr>
+        <tr><td>நினைவகம்</td><td>Object உருவாக்கப்படாதவரை ஒதுக்கப்படாது</td><td>ஒவ்வொரு Object-க்கும் தனி நினைவகம்</td></tr>
+        <tr><td>எண்ணிக்கை</td><td>ஒன்றே ஒன்று (வரையறை)</td><td>எத்தனை வேண்டுமானாலும்</td></tr>
+        <tr><td>எடுத்துக்காட்டு</td><td><code>class Student</code></td><td><code>new Student("அனு", 88)</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>@created by P.MuthuKumar, GGHSS, Pochampalli, Krishnagiri</footer>
+
+<script>
+  const nameInput = document.getElementById("nameInput");
+  const marksInput = document.getElementById("marksInput");
+  const msg = document.getElementById("msg");
+  const objectsWrap = document.getElementById("objectsWrap");
+  const countLabel = document.getElementById("countLabel");
+
+  let nextId = 1;
+  let objects = [];
+
+  function setMsg(text, type) {
+    msg.textContent = text;
+    msg.className = "msg" + (type ? " " + type : "");
+  }
+
+  function createObject(name, marks) {
+    const cleanName = String(name || "").trim();
+    const cleanMarks = Number(marks);
+
+    if (!cleanName) { setMsg("மாணவர் பெயரை உள்ளிடவும்.", "error"); return false; }
+    if (cleanName.length > 30) { setMsg("பெயர் 30 எழுத்துகளுக்குள் இருக்க வேண்டும்.", "error"); return false; }
+    if (marks === "" || marks === null || !Number.isFinite(cleanMarks) || cleanMarks < 0 || cleanMarks > 100) {
+      setMsg("மதிப்பெண் 0 முதல் 100 வரை இருக்க வேண்டும்.", "error"); return false;
+    }
+
+    const obj = { id: nextId++, name: cleanName, marks: cleanMarks, log: "" };
+    objects.push(obj);
+    setMsg(`Object உருவாக்கப்பட்டது: const s${obj.id} = new Student("${obj.name}", ${obj.marks});`, "ok");
+    render();
+    return true;
+  }
+
+  function render() {
+    countLabel.textContent = `(${objects.length})`;
+    objectsWrap.innerHTML = "";
+
+    if (!objects.length) {
+      const empty = document.createElement("div");
+      empty.className = "empty-objects";
+      empty.textContent = "இன்னும் Object எதுவும் உருவாக்கப்படவில்லை. மேலே பெயர் மற்றும் மதிப்பெண் கொடுத்து 'Object உருவாக்கு' பொத்தானை அழுத்தவும்.";
+      objectsWrap.appendChild(empty);
+      return;
+    }
+
+    const holder = document.createElement("div");
+    holder.className = "objects";
+
+    objects.forEach((obj) => {
+      const card = document.createElement("article");
+      card.className = "object-card";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = `Object s${obj.id} — ${obj.name}`;
+      card.appendChild(h3);
+
+      const code = document.createElement("div");
+      code.className = "code-line";
+      code.textContent = `const s${obj.id} = new Student("${obj.name}", ${obj.marks});`;
+      card.appendChild(code);
+
+      const props = document.createElement("div");
+      props.className = "props";
+
+      const p1 = document.createElement("div");
+      const b1 = document.createElement("b"); b1.textContent = "name:";
+      p1.appendChild(b1); p1.appendChild(document.createTextNode(" " + obj.name));
+      props.appendChild(p1);
+
+      const p2 = document.createElement("div");
+      const b2 = document.createElement("b"); b2.textContent = "marks:";
+      p2.appendChild(b2); p2.appendChild(document.createTextNode(" " + obj.marks));
+      props.appendChild(p2);
+
+      card.appendChild(props);
+
+      const row = document.createElement("div");
+      row.className = "row";
+
+      const studyBtn = document.createElement("button");
+      studyBtn.type = "button"; studyBtn.className = "small"; studyBtn.textContent = "s" + obj.id + ".study()";
+      studyBtn.addEventListener("click", () => {
+        obj.log = `s${obj.id}.study() → "${obj.name} படிக்கிறார் 📚"`;
+        render();
+      });
+
+      const resultBtn = document.createElement("button");
+      resultBtn.type = "button"; resultBtn.className = "small"; resultBtn.textContent = "s" + obj.id + ".getResult()";
+      resultBtn.addEventListener("click", () => {
+        const verdict = obj.marks >= 35 ? "தேர்ச்சி ✅" : "தோல்வி ❌";
+        obj.log = `s${obj.id}.getResult() → "${obj.name}: ${obj.marks} மதிப்பெண் — ${verdict}"`;
+        render();
+      });
+
+      row.appendChild(studyBtn);
+      row.appendChild(resultBtn);
+      card.appendChild(row);
+
+      const log = document.createElement("div");
+      log.className = "log";
+      log.textContent = obj.log || "Method ஒன்றை அழுத்திப் பாருங்கள்…";
+      card.appendChild(log);
+
+      holder.appendChild(card);
+    });
+
+    objectsWrap.appendChild(holder);
+  }
+
+  document.getElementById("createBtn").addEventListener("click", () => {
+    if (createObject(nameInput.value, marksInput.value)) {
+      nameInput.value = "";
+      marksInput.value = "";
+      nameInput.focus();
+    }
+  });
+
+  [nameInput, marksInput].forEach((el) => {
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("createBtn").click();
+    });
+  });
+
+  document.getElementById("sampleBtn").addEventListener("click", () => {
+    objects = [];
+    nextId = 1;
+    createObject("அனு", 88);
+    createObject("பாலா", 30);
+    setMsg("இரண்டு Objects உருவாக்கப்பட்டன — ஒரே Class, வெவ்வேறு பண்பு மதிப்புகள்.", "ok");
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    objects = [];
+    nextId = 1;
+    setMsg("அனைத்து Objects-ம் அழிக்கப்பட்டன. Class வார்ப்புரு மட்டுமே எஞ்சியுள்ளது.", "");
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>
