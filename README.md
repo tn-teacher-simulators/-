@@ -5,7 +5,7 @@
 - **நேரலைத் தொகுப்பு (GitHub Pages):** https://tn-teacher-simulators.github.io/oops/
 - **ஒருங்கிணைப்பு:** P.MuthuKumar, GGHSS, Pochampalli, Krishnagiri
 - **இந்த Repository-இன் தலைப்பு:** பொருள் நோக்கு நிரலாக்கம் (Object-Oriented Programming — OOPs)
-- **ஏனைய தலைப்புகள்:** [Database](https://github.com/tn-teacher-simulators/database) · [SQL Lesson 12](https://github.com/tn-teacher-simulators/sql-lesson-12)
+- **ஏனைய தலைப்புகள்:** [Database](https://github.com/tn-teacher-simulators/database) · [SQL Lesson 12](https://github.com/tn-teacher-simulators/sql-lesson-12) · [Python with CSV](https://github.com/tn-teacher-simulators/python-with-csv) · [Python with C++](https://github.com/tn-teacher-simulators/python-with-cpp)
 - **பங்களிப்பு விதிகள்:** [CONTRIBUTING.md](CONTRIBUTING.md) · **மதிப்பீடு & பரிசு:** [EVALUATION.md](EVALUATION.md) · **உரிமம்:** [LICENSE](LICENSE)
 
 ---
